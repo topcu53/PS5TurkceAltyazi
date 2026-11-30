@@ -98,7 +98,13 @@
   var state = {
     server: load('server', ''),
     hdmi: parseInt(load('hdmi', '1'), 10) || 1,
-    fontScale: parseFloat(load('fontScale', '1')) || 1,
+    fontScale: (function () {
+      // 1.0.21: kumandanın aşağı okuna yanlışlıkla basılınca yazı her seferinde %10 küçülüp öyle kalıyordu; bir kez sıfırla
+      if (load('fsReset', '') !== '1') { save('fontScale', 1); save('fsReset', '1'); }
+      var f = parseFloat(load('fontScale', '1')) || 1;
+      return Math.max(0.8, Math.min(1.6, f));
+    })(),
+    infoUntil: 0,
     style: { font: 46, bg: 0.6, bottom: 8.3, width: 88, cover: false, match: false },
     lineH: 0,        // İngilizce altyazının tek satır yüksekliği (0..1) – Türkçe aynı boyda olsun
     // Sabit konum: orijinal altyazının ALT kenarı (0..1). Her yeni altyazıda değişmez; yalnızca oyun altyazıyı
@@ -273,10 +279,12 @@
       sub.style.maxWidth = Math.min(lineW, (s.width > 0 ? s.width : 88) / 100 * 1920) + 'px';
     }
     sub.style.display = 'block';
-    // En fazla 2 satır: sığmazsa yazıyı en çok %20 küçült (yine de sığmazsa 3. satıra izin verilir)
+    // En fazla 2 satır. Türkçe İngilizceden uzun olduğu için sık sık taşıyordu ve yazı %20'ye kadar küçülüyordu:
+    // önce satır genişletilir (ekranın %88'ine kadar), ancak yine sığmazsa en çok %8 küçültülür; olmazsa 3. satır.
     if (showText) {
       var size = base, pad = 22;
-      for (var k = 0; k < 6 && sub.offsetHeight > size * 1.22 * 2 + pad && size > base * 0.8; k++) {
+      if (sub.offsetHeight > size * 1.22 * 2 + pad) sub.style.maxWidth = Math.round(1920 * 0.88) + 'px';
+      for (var k = 0; k < 3 && sub.offsetHeight > size * 1.22 * 2 + pad && size > base * 0.92; k++) {
         size = Math.round(size * 0.95);
         sub.style.fontSize = size + 'px';
       }
@@ -548,10 +556,11 @@
 
   function showInfo() {
     clearTimeout(infoTimer);
+    state.infoUntil = Date.now() + 4000;
     panel.innerHTML = '<h1>Altyazı+</h1>PC: ' + (state.server || '—') + ' • ' +
       (state.connected ? '<b style="color:#4cd964">bağlı</b>' : '<b style="color:#ff5c5c">bağlı değil</b>') +
       '<br>HDMI girişi: ' + state.hdmi + ' • Yazı ölçeği: %' + Math.round(state.fontScale * 100) +
-      '<div class="hint">Sol/Sağ: HDMI • Yukarı/Aşağı: yazı boyutu • ' + (PLATFORM === 'android' ? 'Menü tuşu' : 'Kırmızı tuş') +
+      '<div class="hint">Sol/Sağ: HDMI • Bu panel açıkken Yukarı/Aşağı: yazı boyutu • ' + (PLATFORM === 'android' ? 'Menü tuşu' : 'Kırmızı tuş') +
       ': PC IP ayarı • Geri: çık' +
       (PLATFORM === 'android' ? '<br>Mavi tuş: katman modu (TV uygulama içinde HDMI göstermiyorsa)' : '') + '</div>';
     panel.style.display = 'block';
@@ -581,10 +590,15 @@
     switch (k) {
       case 37: setHdmi((state.hdmi + 2) % 4 + 1); notice('HDMI ' + state.hdmi); break;   // sol
       case 39: setHdmi(state.hdmi % 4 + 1); notice('HDMI ' + state.hdmi); break;         // sağ
-      case 38: state.fontScale = Math.min(2, state.fontScale + 0.1); save('fontScale', state.fontScale);
-        notice('Yazı %' + Math.round(state.fontScale * 100)); break;
-      case 40: state.fontScale = Math.max(0.5, state.fontScale - 0.1); save('fontScale', state.fontScale);
-        notice('Yazı %' + Math.round(state.fontScale * 100)); break;
+      // Yukarı / aşağı: yazı ölçeği – yalnız bilgi paneli açıkken (OK'a basınca). Oyun sırasında kumandaya yanlışlıkla
+      // dokunmak yazıyı küçültmesin.
+      case 38: case 40:
+        if (Date.now() > state.infoUntil) return;
+        state.fontScale = Math.max(0.8, Math.min(1.6, Math.round((state.fontScale + (k === 38 ? 0.1 : -0.1)) * 10) / 10));
+        save('fontScale', state.fontScale);
+        render();
+        showInfo();
+        break;
       case 13: showInfo(); break;
       case 403: showSetup(); break;    // kırmızı
       default:

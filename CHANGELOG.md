@@ -1,5 +1,15 @@
 # Altyazı+ – Geliştirme geçmişi
 
+## v2.36 – TV'de altyazının küçülmesi düzeltildi
+
+- **Kumanda yazıyı küçültüyordu:** TV uygulamasında kumandanın aşağı okuna her basış yazıyı %10 küçültüp kalıcı
+  kaydediyordu (en çok %50'ye kadar). Oyun sırasında kumandaya yanlışlıkla dokunmak (ya da ekran koruyucudan çıkmak
+  için tuşa basmak) yazıyı giderek küçültüyordu. Artık yukarı / aşağı yalnız OK ile açılan bilgi paneli
+  görünürken çalışır, ölçek %80–%160 arasında sınırlı. Kayıtlı ölçek bu sürümde bir kez %100'e sıfırlanır.
+- **Uzun Türkçe satırlar küçülüyordu:** Türkçe çoğu zaman İngilizceden uzun; 2 satıra sığmayınca yazı %20'ye kadar
+  küçültülüyordu. Artık önce satır genişletilir (ekranın %88'ine kadar), yine sığmazsa en çok %8 küçültülür.
+- TV uygulaması 1.0.21.
+
 ## v2.35 – TV uykuya geçmesin, yeni TV uygulaması simgesi
 
 - **TV uyku / ekran koruyucu:** oyun oynarken kumandaya dokunulmadığı için TV bir süre sonra ekran koruyucuya geçip
