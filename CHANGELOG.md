@@ -1,5 +1,16 @@
 # Altyazı+ – Geliştirme geçmişi
 
+## v2.37 – "Canlı çeviri" sekmesi (eski TV'ler için bilgisayardan okuma)
+
+- Üstte yeni **Canlı çeviri** sekmesi: TV'si eski olan (TV uygulaması kurulamayan) ya da TV'ye bakmak istemeyen
+  kullanıcı çeviriyi doğrudan bilgisayardan okur. Oyun TV'de oynanır, Türkçesi bilgisayar ekranında büyük yazıyla çıkar.
+  - Şu anki satır ortada, büyük yazıyla; altında isteğe bağlı oyundaki İngilizce.
+  - Altyazı bitince satır hemen kaybolmaz, soluklaşır: yavaş okuyan da yetişir. Yeni satır gelince eskisi aşağıdaki
+    "Önceki satırlar" listesine iner (son 8 satır).
+  - **A− / A+** ile yazı boyu (24–96 pt), **İngilizce** ve **Hep üstte** seçenekleri; ayarlar hatırlanır.
+  - **Tam ekran (F11):** yalnız çeviri görünür; F11 ya da Esc ile çıkılır.
+  - Çeviri kapalıysa sayfada "▶ Çeviriyi başlat" düğmesi çıkar.
+
 ## v2.36 – TV'de altyazının küçülmesi düzeltildi
 
 - **Kumanda yazıyı küçültüyordu:** TV uygulamasında kumandanın aşağı okuna her basış yazıyı %10 küçültüp kalıcı

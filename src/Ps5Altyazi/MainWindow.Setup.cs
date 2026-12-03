@@ -66,7 +66,7 @@ public partial class MainWindow
             if (wasRunning && UseDirect()) StartCapture();
         };
         SetupPage.Content = panel;
-        HomePage.Visibility = HistoryPage.Visibility = SettingsPage.Visibility = Visibility.Collapsed;
+        HomePage.Visibility = HistoryPage.Visibility = SettingsPage.Visibility = LivePage.Visibility = Visibility.Collapsed;
         NavBar.Visibility = Visibility.Hidden;
         SetupPage.Visibility = Visibility.Visible;
     }
@@ -122,6 +122,7 @@ public partial class MainWindow
     /// <summary>Üst banttaki PS5 ve TV durum ışıkları (zamanlayıcıdan çağrılır).</summary>
     private void UpdateConnectionPills()
     {
+        if (_liveBuilt && LivePage.Visibility == Visibility.Visible) LiveRender();
         int ps5;
         string ps5Text;
         if (DirectRunning) { ps5 = _ps5Level; ps5Text = _ps5Text; }

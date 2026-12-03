@@ -15,7 +15,7 @@
         </Grid.RowDefinitions>
 
         <!-- ═════════ Üst bant: logo · sekmeler · durum ═════════ -->
-        <Grid Grid.Row="0" Margin="0,0,0,16">
+        <Grid x:Name="HeaderBar" Grid.Row="0" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -35,6 +35,8 @@
                     HorizontalAlignment="Center" Margin="16,0" WindowChrome.IsHitTestVisibleInChrome="True">
                 <StackPanel Orientation="Horizontal">
                     <RadioButton x:Name="NavHome" Style="{StaticResource NavTab}" GroupName="nav" Content="Ana ekran" IsChecked="True" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavLive" Style="{StaticResource NavTab}" GroupName="nav" Content="Canlı çeviri" Checked="Nav_Checked"
+                                 ToolTip="Çeviriyi bilgisayardan büyük yazıyla oku (eski TV'ler için)"/>
                     <RadioButton x:Name="NavHistory" Style="{StaticResource NavTab}" GroupName="nav" Content="Geçmiş" Checked="Nav_Checked"/>
                     <RadioButton x:Name="NavSettings" Style="{StaticResource NavTab}" GroupName="nav" Content="Ayarlar" Checked="Nav_Checked"/>
                 </StackPanel>
@@ -323,6 +325,9 @@
         </Grid>
 
         <!-- ═════════════════════════ GEÇMİŞ ═════════════════════════ -->
+        <!-- ═════════ Canlı çeviri (içerik kodda: MainWindow.Live.cs) ═════════ -->
+        <Grid x:Name="LivePage" Grid.Row="1" Visibility="Collapsed"/>
+
         <Grid x:Name="HistoryPage" Grid.Row="1" Visibility="Collapsed">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

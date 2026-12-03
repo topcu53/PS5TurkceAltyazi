@@ -107,6 +107,10 @@ public sealed class AppSettings
     public string TranslationMode { get; set; } = "balanced";
     /// <summary>Bilgisayarda çeviri cihazı: "auto" (hız testiyle en hızlısı), "cpu" (yalnız işlemci), "gpu" (yalnız ekran kartı).</summary>
     public string OfflineDevice { get; set; } = "auto";
+    /// <summary>"Canlı çeviri" sekmesindeki Türkçe yazının boyu (pt).</summary>
+    public double LiveFontSize { get; set; } = 44;
+    /// <summary>"Canlı çeviri" sekmesinde Türkçenin altında İngilizce de gösterilsin mi?</summary>
+    public bool LiveShowEnglish { get; set; } = true;
     /// <summary>Kullanılacak ekran kartı (DXGI sırası; birden çok kart varsa).</summary>
     public int OfflineGpuIndex { get; set; } = -1;
     /// <summary>İşlemci iş parçacığı sayısı (0 = otomatik: fiziksel çekirdek sayısı, en çok 8).</summary>

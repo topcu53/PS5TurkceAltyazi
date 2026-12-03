@@ -178,7 +178,8 @@ public partial class MainWindow : Window
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        Log.Info("══════ Altyazı+ v2.36 – PS5 oyunları için canlı Türkçe çeviri • Yapımcı: Burak Topcu ══════");
+        BuildLivePage(); // satırlar sekme açılmadan da toplansın
+        Log.Info("══════ Altyazı+ v2.37 – PS5 oyunları için canlı Türkçe çeviri • Yapımcı: Burak Topcu ══════");
         Log.Info($"İşletim sistemi: {Environment.OSVersion} | .NET {Environment.Version} | 64 bit: {Environment.Is64BitProcess}");
         Log.Info($"Günlük dosyası: {Log.CurrentFile}");
 
@@ -769,6 +770,7 @@ public partial class MainWindow : Window
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
         if (!_selecting && HandlePageKey(e)) return;
+        if (!_selecting && HandleLiveKey(e)) return;
         if (e.Key == Key.Escape && _selecting)
         {
             CancelSelection();
@@ -2567,6 +2569,7 @@ public partial class MainWindow : Window
     {
         // Okunan İngilizce ve çevrilen Türkçe olduğu gibi gösterilir; durum yazıları büyük harfle başlar
         tb.Text = ReferenceEquals(tb, EnglishText) || ReferenceEquals(tb, TurkishText) ? text : Cap(text);
+        if (ReferenceEquals(tb, EnglishText) || ReferenceEquals(tb, TurkishText)) LiveOnText(tb, text, color);
         tb.Foreground = color;
     }
 }

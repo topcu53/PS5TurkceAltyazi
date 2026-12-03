@@ -14,6 +14,13 @@ public partial class MainWindow
         if (HomePage == null || HistoryPage == null || SettingsPage == null) return; // XAML yüklenirken
         CloseAllPages();
         HomePage.Visibility = NavHome.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (LivePage != null)
+        {
+            BuildLivePage();
+            LivePage.Visibility = NavLive.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+            if (NavLive.IsChecked != true && _liveFullscreen) ToggleLiveFullscreen();
+            if (NavLive.IsChecked == true) LiveRender();
+        }
         HistoryPage.Visibility = NavHistory.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsPage.Visibility = NavSettings.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NavSettings.IsChecked == true) RefreshSettingsTexts();
